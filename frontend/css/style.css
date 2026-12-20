@@ -1,0 +1,94 @@
+
+body {
+    background-color: #f4f6fb;
+    font-family: Arial, sans-serif;
+    color: #1e293b;
+}
+
+.navbar {
+    background: #172554;
+}
+
+.navbar-brand {
+    font-weight: bold;
+    letter-spacing: 0.5px;
+}
+
+.hero {
+    background: linear-gradient(135deg, #172554, #2563eb);
+    color: white;
+    padding: 35px;
+    border-radius: 16px;
+}
+
+.hero-icon {
+    font-size: 65px;
+    opacity: 0.8;
+}
+
+.main-card {
+    border: none;
+    border-radius: 16px;
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.06);
+}
+
+.btn-primary {
+    background-color: #2563eb;
+    border-color: #2563eb;
+}
+
+.btn-primary:hover {
+    background-color: #1d4ed8;
+    border-color: #1d4ed8;
+}
+
+.table thead th {
+    background-color: #eff4ff;
+    color: #172554;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.table td {
+    vertical-align: middle;
+}
+
+.table tbody tr:hover {
+    background-color: #f8faff;
+}
+
+.modal-header-custom {
+    background-color: #172554;
+}
+
+.form-control {
+    padding: 10px 12px;
+    border-radius: 8px;
+}
+
+.form-control:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 0.2rem rgba(37, 99, 235, 0.15);
+}
+
+.footer {
+    color: #64748b;
+}
+
+@media (max-width: 576px) {
+    .hero {
+        padding: 25px;
+    }
+
+    .hero h1 {
+        font-size: 25px;
+    }
+
+    .hero-icon {
+        font-size: 45px;
+    }
+
+    .main-card .card-body {
+        padding: 18px !important;
+    }
+}

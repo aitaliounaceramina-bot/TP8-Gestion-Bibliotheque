@@ -64,30 +64,41 @@ class LivreController extends Controller
     }
 
     // Modification complète ou partielle d'un livre
-    public function update(Request $request, $id)
-    {
-        $livre = Livre::find($id);
+   
+public function update(Request $request, $id)
+{
+    $livre = Livre::find($id);
 
-        if (!$livre) {
-            return response()->json([
-                'message' => 'Livre introuvable'
-            ], 404);
-        }
+    if (!$livre) {
+        return response()->json([
+            'message' => 'Livre introuvable'
+        ], 404);
+    }
 
+    if ($request->isMethod('PUT')) {
+        $validated = $request->validate([
+            'titre' => 'required|string|max:255',
+            'auteur' => 'required|string|max:150',
+            'prix' => 'required|numeric|min:0',
+            'quantite' => 'required|integer|min:0'
+        ]);
+    } else {
         $validated = $request->validate([
             'titre' => 'sometimes|required|string|max:255',
             'auteur' => 'sometimes|required|string|max:150',
             'prix' => 'sometimes|required|numeric|min:0',
             'quantite' => 'sometimes|required|integer|min:0'
         ]);
-
-        $livre->update($validated);
-
-        return response()->json([
-            'message' => 'Livre modifié avec succès',
-            'livre' => $livre
-        ], 200, [], JSON_UNESCAPED_UNICODE);
     }
+
+    $livre->update($validated);
+
+    return response()->json([
+        'message' => 'Livre modifié avec succès',
+        'livre' => $livre
+    ], 200, [], JSON_UNESCAPED_UNICODE);
+}
+
 
     // Supprimer un livre
     public function destroy($id)

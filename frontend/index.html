@@ -1,0 +1,256 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Gestion de Bibliothèque</title>
+
+    
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+    >
+
+   
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+        rel="stylesheet"
+    >
+
+    
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+   
+    <nav class="navbar navbar-dark shadow-sm">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="bi bi-book-half me-2"></i>
+                Bibliothèque
+            </a>
+
+            <span class="text-white small">
+                Gestion des livres
+            </span>
+        </div>
+    </nav>
+
+    
+    <main class="container py-5">
+
+        
+        <section class="hero mb-4">
+            <div class="d-flex flex-column flex-md-row
+                        justify-content-between align-items-md-center gap-3">
+
+                <div>
+                    <h1 class="fw-bold mb-2">
+                        Gestion de Bibliothèque
+                    </h1>
+
+                    <p class="mb-0 text-white-50">
+                        Gérez facilement votre collection de livres.
+                    </p>
+                </div>
+
+                <i class="bi bi-journal-bookmark-fill hero-icon"></i>
+
+            </div>
+        </section>
+
+       
+        <div id="alertMessage"
+             class="alert d-none"
+             role="alert">
+        </div>
+
+        
+        <section class="card main-card">
+
+            <div class="card-body p-4">
+
+                <div class="d-flex flex-column flex-md-row
+                            justify-content-between align-items-md-center
+                            gap-3 mb-4">
+
+                    <div>
+                        <h4 class="fw-bold mb-1">
+                            <i class="bi bi-collection text-primary me-2"></i>
+                            Liste des livres
+                        </h4>
+
+                        <p class="text-secondary mb-0">
+                            Consultez et gérez les livres disponibles.
+                        </p>
+                    </div>
+
+                    <button class="btn btn-primary px-4"
+                            id="btnAjouter">
+
+                        <i class="bi bi-plus-lg me-2"></i>
+                        Ajouter un livre
+
+                    </button>
+
+                </div>
+
+               
+                <div class="mb-3">
+                    <span class="badge text-bg-primary fs-6">
+                        <i class="bi bi-book me-1"></i>
+                        Nombre de livres :
+                        <span id="nombreLivres">0</span>
+                    </span>
+                </div>
+
+              
+                <div class="table-responsive">
+
+                    <table class="table table-hover align-middle">
+
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Titre</th>
+                                <th>Auteur</th>
+                                <th>Prix</th>
+                                <th>Quantité</th>
+                                <th class="text-center">Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="tableLivres">
+                            <tr>
+                                <td colspan="6" class="text-center py-4">
+                                    Chargement des livres...
+                                </td>
+                            </tr>
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+        </section>
+
+     
+        <footer class="text-center mt-4 footer small">
+            Gestion de Bibliothèque — Laravel API & Bootstrap
+        </footer>
+
+    </main>
+
+    
+    <div class="modal fade" id="livreModal" tabindex="-1">
+
+        <div class="modal-dialog modal-dialog-centered">
+
+            <div class="modal-content border-0 shadow">
+
+                <div class="modal-header text-white modal-header-custom">
+
+                    <h5 class="modal-title" id="modalTitre">
+                        Ajouter un livre
+                    </h5>
+
+                    <button type="button"
+                            class="btn-close btn-close-white"
+                            data-bs-dismiss="modal">
+                    </button>
+
+                </div>
+
+                <form id="formLivre">
+
+                    <div class="modal-body p-4">
+
+                        <input type="hidden" id="livreId">
+
+                        <div class="mb-3">
+                            <label for="titre" class="form-label">
+                                Titre
+                            </label>
+
+                            <input type="text"
+                                   class="form-control"
+                                   id="titre"
+                                   maxlength="255"
+                                   required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="auteur" class="form-label">
+                                Auteur
+                            </label>
+
+                            <input type="text"
+                                   class="form-control"
+                                   id="auteur"
+                                   maxlength="150"
+                                   required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="prix" class="form-label">
+                                Prix
+                            </label>
+
+                            <input type="number"
+                                   class="form-control"
+                                   id="prix"
+                                   min="0"
+                                   step="0.01"
+                                   required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="quantite" class="form-label">
+                                Quantité
+                            </label>
+
+                            <input type="number"
+                                   class="form-control"
+                                   id="quantite"
+                                   min="0"
+                                   step="1"
+                                   required>
+                        </div>
+
+                    </div>
+
+                    <div class="modal-footer">
+
+                        <button type="button"
+                                class="btn btn-light"
+                                data-bs-dismiss="modal">
+                            Annuler
+                        </button>
+
+                        <button type="submit"
+                                class="btn btn-primary"
+                                id="btnEnregistrer">
+                            Enregistrer
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+   
+    <script src="js/script.js"></script>
+
+</body>
+</html>
